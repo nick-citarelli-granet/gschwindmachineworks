@@ -112,6 +112,12 @@
   white-space: nowrap;
 }
 
+/* The full state name needs more room than the shorter industry labels. */
+.stats.is-animated .engraved-stage {
+  flex-basis: 460px;
+  width: min(100%, 460px);
+}
+
 .stats.is-animated .engraved-headline {
   font-size: clamp(30px, 3.3vw, 42px);
 }
