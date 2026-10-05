@@ -43,8 +43,8 @@ export function initEngraving() {
 
     const stage = document.createElement("div");
     const measure = document.createElement("span");
-    const current = document.createElement("span");
-    const next = document.createElement("span");
+    let current = document.createElement("span");
+    let next = document.createElement("span");
 
     stage.className = "engraved-stage";
     stage.setAttribute("aria-hidden", "true");
@@ -67,12 +67,17 @@ export function initEngraving() {
     band.classList.add("is-animated");
 
     let currentIndex = 0;
-    // Update the off-screen words at the cycle boundary for a single pass.
-    next.addEventListener("animationiteration", () => {
+    // Keep the newly formed layer visible at the cycle boundary. Recycle only
+    // the erased layer so old copy cannot flash before the next sweep.
+    stage.addEventListener("animationiteration", (event) => {
+      if (event.target !== next || event.animationName !== "engraved-form") return;
+
       currentIndex = (currentIndex + 1) % items.length;
       const nextIndex = (currentIndex + 1) % items.length;
 
-      showItem(current, items[currentIndex], currentIndex);
+      [current, next] = [next, current];
+      current.className = "engraved-word engraved-current";
+      next.className = "engraved-word engraved-next";
       showItem(next, items[nextIndex], nextIndex);
     });
   }
