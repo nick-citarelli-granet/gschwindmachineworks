@@ -9,4 +9,13 @@ initCapabilities();
 initEngraving();
 initReveals();
 
+const topLinks = document.querySelectorAll('a[href="/"]');
+topLinks.forEach(elem => {
+  elem.addEventListener('click', event => {
+    event.preventDefault();
+    scroll(0, 0);
+    history.replaceState(null, null, new URL(location.pathname, location.origin).toString());
+  });
+});
+
 document.getElementById("year").textContent = new Date().getFullYear();
