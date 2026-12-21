@@ -18,4 +18,4 @@ topLinks.forEach(elem => {
   });
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("copyright-year").textContent = new Date().getFullYear();
